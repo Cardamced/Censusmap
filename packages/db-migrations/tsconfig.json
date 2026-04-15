@@ -1,0 +1,21 @@
+// Configuration TypeScript pour package migrations TypeORM (CommonJS, strict mode).
+{
+    "compilerOptions": {
+        "module": "commonjs",
+        "target": "ES2021",
+        "strict": true,
+        "esModuleInterop": true,
+        "emitDecoratorMetadata": true,
+        "experimentalDecorators": true,
+        "outDir": "./dist",
+        "baseUrl": "./",
+        "skipLibCheck": true
+    },
+    "include": [
+        "src/**/*"
+    ],
+    "exclude": [
+        "node_modules",
+        "dist"
+    ]
+}

@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: censusmaps_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: censusmaps
+      POSTGRES_USER: censusmaps
+      POSTGRES_PASSWORD: changeme
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/01-init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U censusmaps -d censusmaps"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:

@@ -43,6 +43,37 @@ CensusMaps permet aux amateurs de généalogie et aux chercheurs en histoire de 
 
 ---
 
+## Comment lancer
+
+### Commande unique (Docker + API + Front)
+
+```bash
+npm run start
+```
+
+### Commande unique avec attente DB healthy
+
+```bash
+npm run start:full
+```
+
+Cette variante attend que la base soit prête avant de lancer l'API et le frontend.
+
+Cette commande:
+- démarre PostgreSQL/PostGIS via Docker (`docker compose up -d db`)
+- lance l'API NestJS en mode développement
+- lance le frontend Vite en mode développement
+
+### Lancement séparé (si besoin)
+
+```bash
+npm run docker:up
+npm run api
+npm run web
+```
+
+---
+
 ## Démarrage rapide
 
 ### 1. Cloner et installer les dépendances

@@ -8,15 +8,19 @@
     "packages/*"
   ],
   "scripts": {
+    "docker:up": "docker compose up -d db",
     "api": "npm run start:dev --workspace=apps/api",
-    "web": "npm run start --workspace=apps/web",
+    "web": "npm run dev --workspace=apps/web",
     "mobile": "npm run start --workspace=apps/mobile",
+    "start": "npm run docker:up && (open http://localhost:5173 >/dev/null 2>&1 || true) && concurrently -n API,WEB -c cyan,magenta \"npm run api\" \"npm run web\"",
+    "start:full": "npm run docker:up && docker compose wait db && (open http://localhost:5173 >/dev/null 2>&1 || true) && concurrently -n API,WEB -c cyan,magenta \"npm run api\" \"npm run web\"",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
+    "concurrently": "^9.0.1",
     "typescript": "^5.4.5"
   },
   "engines": {
